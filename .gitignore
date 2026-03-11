@@ -1,0 +1,20 @@
+# Video files
+Видеокреосы/
+*.mp4
+*.MP4
+
+# Heavy source files
+*.ai
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Markdown docs (not needed for Pages)
+*.md
+
+# Screenshots
+landing-updated.png
+
+# Claude project files
+.claude/

@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1.0">
+<title>Первая Смена — Барбершоп в Брянске</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0EA;
+    --cream-dark: #EDE6DC;
+    --red: #C93535;
+    --red-dark: #A82B2B;
+    --black: #1A1A1A;
+    --gray: #6B6560;
+    --white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    width: 375px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== BLOCK 1: HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 580px;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    opacity: 0.55;
+    display: block;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 20px 32px;
+  }
+
+  .hero__logo {
+    width: 120px;
+    height: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hero__hook {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  .hero__offer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    align-self: flex-start;
+  }
+
+  .hero__exclusive {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  /* ===== BLOCK 2: RESULTS ===== */
+  .results {
+    padding: 40px 0;
+    background: var(--cream);
+  }
+
+  .section-header {
+    padding: 0 20px;
+    margin-bottom: 24px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--black);
+  }
+
+  .results__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 0 20px;
+  }
+
+  .results__grid img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .results__caption {
+    padding: 16px 20px 0;
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* ===== BLOCK 2.5: EXPERTISE / FACE SHAPES ===== */
+  .expertise {
+    padding: 40px 20px;
+    background: var(--white);
+  }
+
+  .expertise__intro {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .expertise__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .face-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 20px 16px 18px;
+    text-align: center;
+  }
+
+  .face-card__shape {
+    width: 72px;
+    height: 90px;
+    margin: 0 auto 14px;
+    position: relative;
+  }
+
+  .face-card__shape svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .face-card__name {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    color: var(--black);
+  }
+
+  .face-card__rec {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+
+  .face-card--active {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .face-card--active .face-card__name {
+    color: var(--white);
+  }
+
+  .face-card--active .face-card__rec {
+    color: rgba(255,255,255,0.55);
+  }
+
+  .face-card--active .face-card__shape svg path {
+    stroke: var(--white);
+  }
+
+  .expertise__bottom {
+    background: var(--red);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .expertise__bottom-title {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .expertise__bottom-sub {
+    font-size: 13px;
+    opacity: 0.8;
+    line-height: 1.4;
+  }
+
+  /* ===== BLOCK 3: SOCIAL PROOF ===== */
+  .proof {
+    padding: 40px 20px;
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .proof__rating {
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .proof__stars {
+    font-size: 24px;
+    color: #FACC15;
+    margin-bottom: 12px;
+    letter-spacing: 4px;
+  }
+
+  .proof__text {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .proof__sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+
+  .proof__badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .proof__badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px 14px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .proof__badge-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .proof__badge-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  /* ===== BLOCK 3.5: REVIEWS GALLERY ===== */
+  .reviews {
+    padding: 40px 0;
+    background: var(--black);
+  }
+
+  .reviews .section-header {
+    padding: 0 20px;
+  }
+
+  .reviews .section-tag {
+    color: rgba(255,255,255,0.4);
+  }
+
+  .reviews .section-title {
+    color: var(--white);
+  }
+
+  .reviews__sub {
+    padding: 0 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .reviews__scroll {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .reviews__scroll::-webkit-scrollbar { display: none; }
+
+  .reviews__card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .reviews__card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .reviews__card-avatar {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.6);
+    flex-shrink: 0;
+  }
+
+  .reviews__card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .reviews__card-date {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    font-weight: 500;
+  }
+
+  .reviews__card-stars {
+    font-size: 14px;
+    color: #FACC15;
+    letter-spacing: 2px;
+  }
+
+  .reviews__card-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .reviews__card-master {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    align-self: flex-start;
+  }
+
+  .reviews__hint {
+    padding: 20px 20px 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+  }
+
+  /* ===== BLOCK 4: TEAM ===== */
+  .team {
+    padding: 40px 0;
+    background: var(--cream);
+  }
+
+  .team__subtitle {
+    padding: 0 20px;
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .team__cards {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .team__cards::-webkit-scrollbar { display: none; }
+
+  .team__card {
+    flex: 0 0 200px;
+    scroll-snap-align: start;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .team__card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .team__card-info {
+    padding: 14px 16px;
+  }
+
+  .team__card-name {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .team__card-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+
+  /* ===== BLOCK 4.5: INTERIOR / SPACE ===== */
+  .space {
+    padding: 40px 0;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .space .section-header {
+    padding: 0 20px;
+  }
+
+  .space .section-tag {
+    color: rgba(255,255,255,0.4);
+  }
+
+  .space .section-title {
+    color: var(--white);
+  }
+
+  .space__text {
+    padding: 0 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .space__hero-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    margin-bottom: 3px;
+  }
+
+  .space__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+
+  .space__grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .space__bottom-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .space__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 24px 20px 0;
+  }
+
+  .space__tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ===== BLOCK 5: COMFORT ===== */
+  .comfort {
+    padding: 40px 0;
+    background: var(--cream-dark);
+  }
+
+  .comfort__photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    margin-bottom: 28px;
+  }
+
+  .comfort__list {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .comfort__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .comfort__icon {
+    width: 40px;
+    height: 40px;
+    background: var(--white);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .comfort__item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 2px;
+  }
+
+  .comfort__item-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .comfort__item-sub {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+
+  /* ===== BLOCK 5.5: YCLIENTS BOOKING ===== */
+  .booking {
+    padding: 40px 20px;
+    background: var(--white);
+    text-align: center;
+  }
+
+  .booking__icon {
+    width: 64px;
+    height: 64px;
+    background: var(--cream);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+  }
+
+  .booking__title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .booking__sub {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .booking__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+
+  .booking__step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 24px;
+  }
+
+  .booking__step:last-child {
+    padding-bottom: 0;
+  }
+
+  .booking__step-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .booking__step-num {
+    width: 36px;
+    height: 36px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .booking__step-connector {
+    width: 2px;
+    flex: 1;
+    background: var(--cream-dark);
+    min-height: 16px;
+  }
+
+  .booking__step:last-child .booking__step-connector {
+    display: none;
+  }
+
+  .booking__step-content {
+    padding-top: 6px;
+  }
+
+  .booking__step-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .booking__step-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+
+  .booking__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray);
+  }
+
+  .booking__badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #22C55E;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===== BLOCK 6: CTA ===== */
+  .cta {
+    padding: 48px 20px;
+    background: var(--red);
+    text-align: center;
+    color: var(--white);
+  }
+
+  .cta__logo {
+    width: 100px;
+    margin-bottom: 20px;
+    filter: brightness(0) invert(1);
+  }
+
+  .cta__title {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .cta__offer {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    opacity: 0.95;
+  }
+
+  .cta__exclusive {
+    font-size: 12px;
+    opacity: 0.65;
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+
+  .cta__button {
+    display: inline-block;
+    background: var(--white);
+    color: var(--red);
+    font-size: 16px;
+    font-weight: 800;
+    padding: 16px 48px;
+    border-radius: 14px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .cta__address {
+    margin-top: 24px;
+    font-size: 12px;
+    opacity: 0.55;
+    font-weight: 500;
+  }
+
+  .cta__urgency {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  /* ===== MINI CTA BLOCKS ===== */
+  .mini-cta {
+    padding: 32px 20px;
+    text-align: center;
+  }
+
+  .mini-cta--red {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .mini-cta--dark {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .mini-cta--cream {
+    background: var(--cream-dark);
+    color: var(--black);
+  }
+
+  .mini-cta__title {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .mini-cta__sub {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.75;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .mini-cta__button {
+    display: inline-block;
+    padding: 14px 40px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .mini-cta--red .mini-cta__button {
+    background: var(--white);
+    color: var(--red);
+  }
+
+  .mini-cta--dark .mini-cta__button {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .mini-cta--cream .mini-cta__button {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .mini-cta__urgency {
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.55;
+  }
+
+  /* ===== BLOCK: VISIT PROCESS ===== */
+  .visit {
+    padding: 40px 20px;
+    background: var(--white);
+  }
+
+  .visit__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 24px;
+  }
+
+  .visit__step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 24px;
+  }
+
+  .visit__step:last-child { padding-bottom: 0; }
+
+  .visit__step-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .visit__step-num {
+    width: 40px;
+    height: 40px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .visit__step-connector {
+    width: 2px;
+    flex: 1;
+    background: var(--cream-dark);
+    min-height: 16px;
+  }
+
+  .visit__step:last-child .visit__step-connector { display: none; }
+
+  .visit__step-content {
+    padding-top: 8px;
+  }
+
+  .visit__step-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .visit__step-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+
+  /* ===== BLOCK: STABILITY ===== */
+  .stability {
+    padding: 40px 20px;
+    background: var(--cream);
+  }
+
+  .stability__text {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-top: 20px;
+  }
+
+  .stability__highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .stability__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .stability__icon {
+    width: 44px;
+    height: 44px;
+    background: var(--white);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .stability__item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 4px;
+  }
+
+  .stability__item-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .stability__item-sub {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+
+  /* ===== BLOCK: GUARANTEE ===== */
+  .guarantee {
+    padding: 40px 20px;
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .guarantee__icon {
+    width: 56px;
+    height: 56px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+  }
+
+  .guarantee__title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .guarantee__text {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ===== COMBINED: SPACE + COMFORT ===== */
+  .place {
+    padding: 40px 0;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .place .section-header { padding: 0 20px; }
+  .place .section-tag { color: rgba(255,255,255,0.4); }
+  .place .section-title { color: var(--white); }
+
+  .place__text {
+    padding: 0 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .place__photos {
+    margin-bottom: 3px;
+  }
+
+  .place__hero-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    margin-bottom: 3px;
+  }
+
+  .place__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .place__grid img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
+
+  .place__bullets {
+    padding: 28px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .place__bullet {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .place__bullet-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .place__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 24px 20px 0;
+  }
+
+  .place__tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+  }
+</style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body>
+
+<!-- ===== БЛОК 1: ХУК + ОФФЕР ===== -->
+<section class="hero">
+  <img class="hero__img" src="файлы/Фото/Клиенты/IMG_0265.JPG" alt="Процесс стрижки">
+  <div class="hero__overlay">
+    <img class="hero__logo" src="файлы/Логотип /без фона/1.png" alt="Первая Смена">
+    <div class="hero__content">
+      <div class="hero__hook">Давно<br>не стригся?</div>
+      <div class="hero__offer-badge">
+        −15% на первую стрижку<br>+ воск в подарок
+      </div>
+      <div class="hero__exclusive">Только на этой странице</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 2: РЕЗУЛЬТАТЫ РАБОТ ===== -->
+<section class="results">
+  <div class="section-header">
+    <div class="section-tag">Наши работы</div>
+    <div class="section-title">Результат как<br>на картинке</div>
+  </div>
+  <div class="results__grid">
+    <img src="файлы/Фото/Клиенты/IMG_8550.JPG" alt="Текстурная стрижка">
+    <img src="файлы/Фото/Клиенты/IMG_8551.JPG" alt="Кроп фейд">
+    <img src="файлы/Фото/Клиенты/IMG_8544.JPG" alt="Маллет">
+    <img src="файлы/Фото/Клиенты/IMG_8547.JPG" alt="Классическая стрижка">
+  </div>
+  <div class="results__caption">Подберём стрижку под твоё лицо. Не надо объяснять 10 раз — мастер понимает с полуслова.</div>
+</section>
+
+<!-- ===== БЛОК 3: ЭКСПЕРТИЗА — ФОРМЫ ЛИЦА ===== -->
+<section class="expertise">
+  <div class="section-header" style="padding:0; margin-bottom:20px;">
+    <div class="section-tag">Экспертиза</div>
+    <div class="section-title">Подберём стрижку<br>под твоё лицо</div>
+  </div>
+  <div class="expertise__intro">Каждому типу лица — своя стрижка. Мы не стрижём всех одинаково. Смотрим на пропорции, структуру волос и стиль.</div>
+  <div class="expertise__grid">
+    <div class="face-card">
+      <div class="face-card__shape">
+        <svg viewBox="0 0 72 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 6C50 6 60 20 60 38C60 56 52 84 36 84C20 84 12 56 12 38C12 20 22 6 36 6Z" stroke="#1A1A1A" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="face-card__name">Овальное</div>
+      <div class="face-card__rec">Подходит почти всё — классика, андеркат, кроп</div>
+    </div>
+    <div class="face-card face-card--active">
+      <div class="face-card__shape">
+        <svg viewBox="0 0 72 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 6C54 6 62 22 62 42C62 62 54 84 36 84C18 84 10 62 10 42C10 22 18 6 36 6Z" stroke="#1A1A1A" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="face-card__name">Круглое</div>
+      <div class="face-card__rec">Объём сверху, короткие виски — вытягиваем визуально</div>
+    </div>
+    <div class="face-card">
+      <div class="face-card__shape">
+        <svg viewBox="0 0 72 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 10L56 10L60 38L56 80L16 80L12 38Z" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="face-card__name">Квадратное</div>
+      <div class="face-card__rec">Текстура и длина сверху — смягчаем углы</div>
+    </div>
+    <div class="face-card">
+      <div class="face-card__shape">
+        <svg viewBox="0 0 72 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 4C48 4 54 16 54 28L54 58C54 72 48 86 36 86C24 86 18 72 18 58L18 28C18 16 24 4 36 4Z" stroke="#1A1A1A" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="face-card__name">Вытянутое</div>
+      <div class="face-card__rec">Объём по бокам, чёлка — балансируем пропорции</div>
+    </div>
+  </div>
+  <div class="expertise__bottom">
+    <div class="expertise__bottom-title">Не знаешь что тебе подойдёт?</div>
+    <div class="expertise__bottom-sub">Мастер подберёт — покажи референс или просто доверься</div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 4: РЕЙТИНГ 5.0 + ОТЗЫВЫ ===== -->
+<section class="proof">
+  <div class="proof__rating">5.0</div>
+  <div class="proof__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+  <div class="proof__text">Ни одного недовольного</div>
+  <div class="proof__sub">Рейтинг на Яндекс Картах</div>
+  <div class="proof__badges">
+    <div class="proof__badge">
+      <div class="proof__badge-num">4+</div>
+      <div class="proof__badge-label">лет опыта<br>мастеров</div>
+    </div>
+    <div class="proof__badge">
+      <div class="proof__badge-num">5.0</div>
+      <div class="proof__badge-label">рейтинг без<br>единой тройки</div>
+    </div>
+    <div class="proof__badge">
+      <div class="proof__badge-num">0</div>
+      <div class="proof__badge-label">негативных<br>отзывов</div>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ — часть блока 4 -->
+<section class="reviews">
+  <div class="section-header">
+    <div class="section-tag">Отзывы</div>
+    <div class="section-title">Проверь сам<br>на Яндекс Картах</div>
+  </div>
+  <div class="reviews__sub">Реальные отзывы от реальных клиентов</div>
+  <div class="reviews__scroll">
+    <div class="reviews__card">
+      <div class="reviews__card-header">
+        <div class="reviews__card-avatar">M</div>
+        <div>
+          <div class="reviews__card-name">Maksim Kazachkov</div>
+          <div class="reviews__card-date">6 февраля</div>
+        </div>
+      </div>
+      <div class="reviews__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="reviews__card-text">Лучшие причёскоделы в городе. Если я даже не буду ходить к парикмахеру два месяца, то у меня на голове будет порядок — и это магия. После обычных стрижек уже на вторую неделю всё топорщится. А тут — нет.</div>
+      <div class="reviews__card-master">Мастер: Лерник</div>
+    </div>
+    <div class="reviews__card">
+      <div class="reviews__card-header">
+        <div class="reviews__card-avatar">К</div>
+        <div>
+          <div class="reviews__card-name">Кирилл Демин</div>
+          <div class="reviews__card-date">24 сентября 2025</div>
+        </div>
+      </div>
+      <div class="reviews__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="reviews__card-text">Очень внимательный, аккуратный и профессиональный. Учёл все мои пожелания, дал дельные советы по укладке и уходу. Вышел с отличной стрижкой и отличным настроением. Однозначно рекомендую!</div>
+      <div class="reviews__card-master">Мастер: Семён</div>
+    </div>
+    <div class="reviews__card">
+      <div class="reviews__card-header">
+        <div class="reviews__card-avatar">S</div>
+        <div>
+          <div class="reviews__card-name">skvizionz36</div>
+          <div class="reviews__card-date">20 декабря 2025</div>
+        </div>
+      </div>
+      <div class="reviews__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="reviews__card-text">Один из лучших, если не лучший барбер в Брянске. Подстриг огонь, даже лучше, чем я ожидал. Бывал во многих разных заведениях — лучше не встречал. Идите, и вы поймёте, что значит реально крутая стрижка!</div>
+      <div class="reviews__card-master">Мастер: Семён</div>
+    </div>
+    <div class="reviews__card">
+      <div class="reviews__card-header">
+        <div class="reviews__card-avatar">D</div>
+        <div>
+          <div class="reviews__card-name">diasxgod</div>
+          <div class="reviews__card-date">6 ноября 2024</div>
+        </div>
+      </div>
+      <div class="reviews__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="reviews__card-text">Наткнулся случайно, когда искал где срочно можно постричься рядом с домом — и был приятно удивлён. Очень модный интерьер, показал фото, всё сделали как надо. Налили фильтр-кофе и угостили чупачупсом. Короче — класс.</div>
+    </div>
+    <div class="reviews__card">
+      <div class="reviews__card-header">
+        <div class="reviews__card-avatar">А</div>
+        <div>
+          <div class="reviews__card-name">А.</div>
+          <div class="reviews__card-date">4 марта</div>
+        </div>
+      </div>
+      <div class="reviews__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="reviews__card-text">Сложные вопросы по теме стрижки для неподготовленного... Но Ира была снисходительна к моей неосведомлённости и как-то разобралась, как стричь. Знакомые одобрили — значит всё замечательно!</div>
+      <div class="reviews__card-master">Мастер: Ирина</div>
+    </div>
+    <div class="reviews__card">
+      <div class="reviews__card-header">
+        <div class="reviews__card-avatar">E</div>
+        <div>
+          <div class="reviews__card-name">Evgeniy S.</div>
+          <div class="reviews__card-date">27 апреля 2025</div>
+        </div>
+      </div>
+      <div class="reviews__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="reviews__card-text">Супер атмосферное место, при первой же возможности приезжаю к ребятам из Москвы. Ребята знают толк в стрижках, индивидуальный подход к каждому. Рекомендую как самую лучшую цирюльню в Брянске!</div>
+    </div>
+  </div>
+  <div class="reviews__hint">← Листай →</div>
+</section>
+
+<!-- ===== CTA-2: ПОСЛЕ ОТЗЫВОВ ===== -->
+<section class="mini-cta mini-cta--dark">
+  <div class="mini-cta__title">Ни одного недовольного.<br>Будешь следующим?</div>
+  <div class="mini-cta__sub">−15% на первую стрижку + воск бесплатно</div>
+  <a href="#" class="mini-cta__button">Записаться со скидкой</a>
+  <div class="mini-cta__urgency">Осталось 5 мест со скидкой на эту неделю</div>
+</section>
+
+<!-- ===== БЛОК 5: МАСТЕРА ===== -->
+<section class="team">
+  <div class="section-header">
+    <div class="section-tag">Команда</div>
+    <div class="section-title">Мастер понимает<br>с полуслова</div>
+  </div>
+  <div class="team__subtitle">Каждый со своим стилем. Не надо объяснять 10 раз — покажи референс, и мы сделаем.</div>
+  <div class="team__cards">
+    <div class="team__card">
+      <img src="файлы/Правки/Команда/Лерник 1.JPG" alt="Лерник">
+      <div class="team__card-info">
+        <div class="team__card-name">Лерник</div>
+        <div class="team__card-desc">Текстурные укладки и творческий подход</div>
+      </div>
+    </div>
+    <div class="team__card">
+      <img src="файлы/Правки/Команда/ира 1.JPG" alt="Ирина">
+      <div class="team__card-info">
+        <div class="team__card-name">Ирина</div>
+        <div class="team__card-desc">Перфекционист. Постоянно учится новому</div>
+      </div>
+    </div>
+    <div class="team__card">
+      <img src="файлы/Правки/Команда/аня 3.JPG" alt="Мария">
+      <div class="team__card-info">
+        <div class="team__card-name">Мария</div>
+        <div class="team__card-desc">Старательно создаёт именно твой образ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 6: КАК ПРОЙДЁТ ВИЗИТ ===== -->
+<section class="visit">
+  <div class="section-header" style="padding:0;">
+    <div class="section-tag">Твой визит</div>
+    <div class="section-title">Как это будет</div>
+  </div>
+  <div class="visit__steps">
+    <div class="visit__step">
+      <div class="visit__step-line">
+        <div class="visit__step-num">1</div>
+        <div class="visit__step-connector"></div>
+      </div>
+      <div class="visit__step-content">
+        <div class="visit__step-title">Приходишь</div>
+        <div class="visit__step-desc">ТЦ Соловьи, 2 этаж. Парковка у входа. Тебя встретят</div>
+      </div>
+    </div>
+    <div class="visit__step">
+      <div class="visit__step-line">
+        <div class="visit__step-num">2</div>
+        <div class="visit__step-connector"></div>
+      </div>
+      <div class="visit__step-content">
+        <div class="visit__step-title">Обсуждаешь</div>
+        <div class="visit__step-desc">Покажи референс или просто скажи «сделай красиво». Мастер поймёт</div>
+      </div>
+    </div>
+    <div class="visit__step">
+      <div class="visit__step-line">
+        <div class="visit__step-num">3</div>
+        <div class="visit__step-connector"></div>
+      </div>
+      <div class="visit__step-content">
+        <div class="visit__step-title">Расслабляешься</div>
+        <div class="visit__step-desc">20-40 минут в кожаном кресле под винил. Можно молчать</div>
+      </div>
+    </div>
+    <div class="visit__step">
+      <div class="visit__step-line">
+        <div class="visit__step-num">4</div>
+      </div>
+      <div class="visit__step-content">
+        <div class="visit__step-title">Уходишь другим</div>
+        <div class="visit__step-desc">Финишная укладка воском. Выглядишь на свой уровень</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 7: СТАБИЛЬНОСТЬ КАЧЕСТВА ===== -->
+<section class="stability">
+  <div class="section-header" style="padding:0;">
+    <div class="section-tag">Постоянство</div>
+    <div class="section-title">Каждый раз —<br>так же хорошо</div>
+  </div>
+  <div class="stability__highlights">
+    <div class="stability__item">
+      <div class="stability__icon">&#128161;</div>
+      <div class="stability__item-text">
+        <div class="stability__item-title">Мастер помнит</div>
+        <div class="stability__item-sub">Какую машинку на висках, как с чёлкой. Не надо объяснять заново</div>
+      </div>
+    </div>
+    <div class="stability__item">
+      <div class="stability__icon">&#128170;</div>
+      <div class="stability__item-text">
+        <div class="stability__item-title">Стабильный результат</div>
+        <div class="stability__item-sub">Не надо думать и контролировать процесс. Просто доверься</div>
+      </div>
+    </div>
+    <div class="stability__item">
+      <div class="stability__icon">&#128257;</div>
+      <div class="stability__item-text">
+        <div class="stability__item-title">Возвращаются снова</div>
+        <div class="stability__item-sub">Большинство клиентов — постоянные. Это говорит само за себя</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 8: МЕСТО + УДОБСТВО ===== -->
+<section class="place">
+  <div class="section-header">
+    <div class="section-tag">Пространство</div>
+    <div class="section-title">Эстетика 80-х<br>и удобство</div>
+  </div>
+  <div class="place__text">Винтажная мебель, виниловый проигрыватель, постеры Bauhaus и кожаные кресла. Не просто барбершоп — место, куда хочется возвращаться.</div>
+  <img class="place__hero-img" src="файлы/Фото/9eb67a7e-2b67-494d-86de-737f2cf2fa5d.jpg" alt="Зал барбершопа">
+  <div class="place__grid">
+    <img src="файлы/Фото/04e20120-bfa7-43d2-b726-742376ba6214.jpg" alt="Винтажный шкаф с винилом">
+    <img src="файлы/Фото/DSC09627.jpeg" alt="Инструменты мастера">
+  </div>
+  <div class="place__bullets">
+    <div class="place__bullet">
+      <div class="place__bullet-icon">&#128197;</div>
+      <span>Без очередей — запись за 30 секунд</span>
+    </div>
+    <div class="place__bullet">
+      <div class="place__bullet-icon">&#128205;</div>
+      <span>ТЦ Соловьи, 2 этаж · парковка у входа</span>
+    </div>
+    <div class="place__bullet">
+      <div class="place__bullet-icon">&#128566;</div>
+      <span>Можно просто помолчать</span>
+    </div>
+    <div class="place__bullet">
+      <div class="place__bullet-icon">&#9201;</div>
+      <span>Быстро и по делу — без пафоса</span>
+    </div>
+  </div>
+  <div class="place__tags">
+    <span class="place__tag">Винил</span>
+    <span class="place__tag">Кожаные кресла</span>
+    <span class="place__tag">Постеры 80-х</span>
+    <span class="place__tag">Без пафоса</span>
+    <span class="place__tag">Атмосфера</span>
+  </div>
+</section>
+
+<!-- ===== БЛОК 9: ЗАПИСЬ YCLIENTS ===== -->
+<section class="booking">
+  <div class="booking__icon">&#128197;</div>
+  <div class="booking__title">Запись за 30 секунд</div>
+  <div class="booking__sub">Онлайн через YClients — выбираешь мастера, время и готово. Никаких звонков.</div>
+  <div class="booking__steps">
+    <div class="booking__step">
+      <div class="booking__step-line">
+        <div class="booking__step-num">1</div>
+        <div class="booking__step-connector"></div>
+      </div>
+      <div class="booking__step-content">
+        <div class="booking__step-title">Выбери мастера</div>
+        <div class="booking__step-desc">Лерник, Ирина, Семён или Мария — у каждого свой стиль</div>
+      </div>
+    </div>
+    <div class="booking__step">
+      <div class="booking__step-line">
+        <div class="booking__step-num">2</div>
+        <div class="booking__step-connector"></div>
+      </div>
+      <div class="booking__step-content">
+        <div class="booking__step-title">Выбери удобное время</div>
+        <div class="booking__step-desc">Видишь свободные слоты — бронируешь в один клик</div>
+      </div>
+    </div>
+    <div class="booking__step">
+      <div class="booking__step-line">
+        <div class="booking__step-num">3</div>
+      </div>
+      <div class="booking__step-content">
+        <div class="booking__step-title">Приходи к своему времени</div>
+        <div class="booking__step-desc">Без очередей и ожидания. Напоминание придёт в SMS</div>
+      </div>
+    </div>
+  </div>
+  <div class="booking__badge">
+    <span class="booking__badge-dot"></span>
+    Онлайн-запись работает 24/7
+  </div>
+</section>
+
+<!-- ===== БЛОК 10: ГАРАНТИЯ ===== -->
+<section class="guarantee">
+  <div class="guarantee__icon">&#9989;</div>
+  <div class="guarantee__title">Не понравится — скажи</div>
+  <div class="guarantee__text">Мастер поправит на месте. Бесплатно. Поэтому у нас рейтинг 5.0 и ноль негативных отзывов.</div>
+</section>
+
+<!-- ===== БЛОК 11: ФИНАЛЬНЫЙ CTA ===== -->
+<section class="cta">
+  <img class="cta__logo" src="файлы/Логотип /без фона/1.png" alt="Первая Смена">
+  <div class="cta__title">Готов?</div>
+  <div class="cta__offer">−15% на первую стрижку + воск в подарок</div>
+  <div class="cta__exclusive">Этой скидки нет на сайте. Только здесь</div>
+  <a href="#" class="cta__button">Записаться</a>
+  <div class="cta__urgency">Осталось 5 мест со скидкой на эту неделю</div>
+  <div class="cta__address">г. Брянск, ул. Дуки, 63 · ТЦ Соловьи, 2 этаж</div>
+</section>
+
+</body>
+</html>
